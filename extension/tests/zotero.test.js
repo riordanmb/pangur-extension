@@ -8,6 +8,18 @@ const response = (text, { status = 200, url = "https://x.org/", type = "text/htm
 });
 
 describe("a translator's request", () => {
+  it("is refused to Pangur itself, and to anything but the web", async () => {
+    const fetchImpl = vi.fn(async () => response("secret", { url: "https://pangur.io/api/me" }));
+    for (const url of ["https://pangur.io/api/me", "https://auth.pangur.io./realms", "file:///etc/hosts", "chrome-extension://x/popup.html", "nonsense"]) {
+      await expect(request({ method: "GET", url }, { fetchImpl }), url).rejects.toThrow("may not ask");
+    }
+    expect(fetchImpl).not.toHaveBeenCalled();
+    // Nor by way of a redirect.
+    await expect(request({ method: "GET", url: "https://site.org/go" }, { fetchImpl })).rejects.toThrow("may not ask");
+    fetchImpl.mockResolvedValueOnce(response("x", { url: "https://notpangur.io/" }));
+    expect((await request({ method: "GET", url: "https://notpangur.io/" }, { fetchImpl })).text).toBe("x");
+  });
+
   it("goes from the tab when it is to the page's own site", async () => {
     const fetchImpl = vi.fn();
     const executeScript = vi.fn(async () => [{ result: { status: 200, url: "https://site.org/export", headers: {}, text: "TY  - JOUR" } }]);

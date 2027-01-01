@@ -5,7 +5,7 @@
  * `zcp login`. The extension asks Keycloak for a code, opens the page where
  * the user approves it (already signed in to Pangur in this browser, that is
  * one click), and waits. It never sees a password. Tokens stay in the
- * extension's own storage; the refresh token is offline, so it survives a
+ * extension's own database (vault.js); the refresh token is offline, so it survives a
  * browser restart.
  */
 

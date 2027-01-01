@@ -11,13 +11,14 @@
 
 import { ext } from "./lib/config.js";
 import { makeAuth } from "./lib/auth.js";
+import { makeVault } from "./lib/vault.js";
 import { makeApi } from "./lib/api.js";
 import { iaBookPdf, iaFetchBatch } from "./lib/ia-page.js";
 import { fetchFileWith, saveWork } from "./lib/save.js";
 import { metaFromItem } from "./lib/zotero.js";
 import { toolbarIcon, typeName } from "./lib/typeicon.js";
 
-const auth = makeAuth(ext.storage.local);
+const auth = makeAuth(makeVault(ext.storage.local));
 const api = makeApi(auth);
 const session = ext.storage.session || ext.storage.local;
 

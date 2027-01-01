@@ -52,8 +52,8 @@ if (process.argv.includes("--ios")) {
 
 const CHROME_KEY = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3KCPTfiDVu3kOIItyypblprWyH5VMxRDW8eDgvWRukRychaFoN+ekv/ZxLiecU3bGjQCMWBO09k2cLbmWjzXz3nyNf1oBz003WGfNi9mDregSbDr+D50p3ss3cQBNnV6f3Xk7c3K6ZDWVXMMPxb8faVbDMeutcXU6KWYgCSPbkd7VAzikc61ubOaPFP7BfMQp1x61tzOsN8M5DlnKO8Z8vK6EfNWDLh9cEBXp9b5Lr+x/qL4Vp941tnY6q5e370RLp9quEikH5rvCnkktEH9kiDUcEp3Ge+wo5MqcWEieiTjq3eA2DQTuhCuEhuQowls2vQjblKTygf0ZUQkES5pDQIDAQAB";
 
-// Where the source of this release is published (package.json). Until the
-// owner has chosen a place it is a placeholder, and the zips are drafts.
+// Where the source of this release is published (package.json). With a
+// placeholder there (a host in .invalid) the zips are drafts.
 const SOURCE_URL = pkg.sourceUrl;
 const draft = /\.invalid(\/|$)/.test(new URL(SOURCE_URL).host + "/");
 

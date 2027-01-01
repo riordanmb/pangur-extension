@@ -93,7 +93,25 @@ export async function translateInBrowser({ html, url, tabId, ext, pick, frameHos
  * which some sites insist on). Any other goes from here, where the popup may
  * reach any site that allows it, and failing that from the tab.
  */
-export async function request({ method, url, headers = {}, body = null, timeout = 15000, charset = "" }, { ext, tabId, pageUrl = "", fetchImpl = fetch } = {}) {
+export async function request(asked, context) {
+  if (!allowed(asked.url)) throw new Error("A translator may not ask there.");
+  const got = await send(asked, context);
+  if (got.url && !allowed(got.url)) throw new Error("A translator may not ask there.");
+  return got;
+}
+
+/** What a page's content may steer a translator to ask for: any web address
+ *  but Pangur's own, which the extension can reach whatever the page is. */
+function allowed(url) {
+  try {
+    const { protocol, hostname } = new URL(url);
+    return /^https?:$/.test(protocol) && !/(^|\.)pangur\.io\.?$/i.test(hostname);
+  } catch {
+    return false;
+  }
+}
+
+async function send({ method, url, headers = {}, body = null, timeout = 15000, charset = "" }, { ext, tabId, pageUrl = "", fetchImpl = fetch } = {}) {
   const inTab = async () => {
     const [{ result } = {}] = await ext.scripting.executeScript({
       target: { tabId },
@@ -124,7 +142,7 @@ export async function request({ method, url, headers = {}, body = null, timeout 
   if (tabId && ext?.scripting && sameSite) {
     try { return await inTab(); } catch { /* from here, then */ }
   }
-  const send = async () => {
+  const fromHere = async () => {
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), timeout || 15000);
     try {
@@ -135,7 +153,7 @@ export async function request({ method, url, headers = {}, body = null, timeout 
     }
   };
   try {
-    return await send();
+    return await fromHere();
   } catch (e) {
     if (!tabId || !ext?.scripting || sameSite) throw e;
     return inTab().catch(() => { throw e; });

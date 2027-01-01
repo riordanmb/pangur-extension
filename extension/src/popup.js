@@ -9,6 +9,7 @@
 
 import { ext } from "./lib/config.js";
 import { makeAuth } from "./lib/auth.js";
+import { makeVault } from "./lib/vault.js";
 import { itemUrl, makeApi } from "./lib/api.js";
 import { openInPangur } from "./lib/open.js";
 import { judgeFile } from "./lib/files.js";
@@ -21,7 +22,7 @@ import { glyphFor, glyphUrl, MULTIPLE, typeName } from "./lib/typeicon.js";
 // cannot (src/lib/zotero.js).
 const ZOTERO_HERE = typeof __PANGUR_ZOTERO__ !== "undefined" && __PANGUR_ZOTERO__;
 
-const auth = makeAuth(ext.storage.local);
+const auth = makeAuth(makeVault(ext.storage.local));
 const api = makeApi(auth);
 const session = ext.storage.session || ext.storage.local;
 const main = document.getElementById("main");
