@@ -1,0 +1,28 @@
+{
+  "name": "pangur-extension",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "Save the work on the page to Pangur, with its PDF.",
+  "homepage": "https://pangur.io/",
+  "sourceUrl": "https://github.com/riordanmb/pangur-extension",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/zotero.mjs && node scripts/build.mjs",
+    "build:store": "node scripts/zotero.mjs && node scripts/build.mjs --store",
+    "test": "vitest run",
+    "zotero": "node scripts/zotero.mjs",
+    "licences": "node scripts/licences.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0",
+    "sharp": "^0.35.5",
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "parse5": "^8.1.1",
+    "vite": "8.3.7",
+    "ws": "^8.23.4"
+  }
+}

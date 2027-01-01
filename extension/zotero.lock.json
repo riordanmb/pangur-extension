@@ -1,0 +1,6 @@
+{
+  "_": "Zotero's translation runtime, run in the reader's browser. AGPL-3.0, as Zotero is. `npm run zotero` fetches these commits into vendor/zotero/; the build bundles them. Move all three together: translate pins its own utilities. Not zotero-schema, which states no licence (src/zotero/csl.js).",
+  "translate": { "repo": "https://github.com/zotero/translate.git", "commit": "c7d9c18facb341d10505295e8c0fb662871dbe77" },
+  "utilities": { "repo": "https://github.com/zotero/utilities.git", "commit": "8663be079287502b2f6f30168607058f4bf612ab" },
+  "translators": { "repo": "https://github.com/zotero/translators.git", "commit": "bfb82aa8eaa616c8e346f6b4fa2fc184878fbf81" }
+}

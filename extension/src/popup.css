@@ -1,0 +1,84 @@
+:root {
+  --bg: #f5f0e6; --bg-sunken: #ece5d6; --ink: #4a4a4a; --muted: #6a6257;
+  --line: #e0d8c8; --line-control: #7d7365; --accent: #164b53; --accent-strong: #26706f;
+  --on-accent: #fff; --accent-quiet: #e9f1f1; --danger: #a33a28; --focus: #26706f;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1f1d1a; --bg-sunken: #2a2722; --ink: #e8e2d6; --muted: #b3aa9a;
+    --line: #3a362f; --line-control: #8d8473; --accent: #9fd0cc; --accent-strong: #6fb7b2;
+    --on-accent: #0f2224; --accent-quiet: #20302f; --danger: #f08a75; --focus: #6fb7b2;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; width: 360px; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.top { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--line); }
+.brand { font: 600 18px/1 Georgia, "Times New Roman", serif; color: var(--accent); }
+main { padding: 12px 14px; display: grid; gap: 10px; }
+h1 { font: 600 16px/1.3 Georgia, serif; margin: 0; color: var(--accent); }
+p { margin: 0; }
+.muted { color: var(--muted); font-size: 12px; }
+.kind { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.kind .glyph { width: 20px; height: 20px; background-color: var(--accent); }
+/* A Phosphor glyph (src/lib/typeicon.js), drawn in the text's colour. */
+.glyph {
+  display: inline-block; flex: none; width: 14px; height: 14px; vertical-align: -2px; background-color: currentColor;
+  -webkit-mask: var(--glyph) center / contain no-repeat; mask: var(--glyph) center / contain no-repeat;
+}
+.pills { align-items: center; }
+.copy:empty { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-quiet); color: var(--accent); }
+.chip.warn { background: var(--bg-sunken); color: var(--danger); }
+h1 .glyph { width: 18px; height: 18px; color: var(--accent); }
+.pick li .glyph { color: var(--accent); }
+label { display: grid; gap: 3px; font-size: 12px; color: var(--muted); }
+input, select {
+  font: inherit; color: var(--ink); background: var(--bg); width: 100%;
+  border: 1px solid var(--line-control); border-radius: 6px; padding: 6px 8px;
+}
+textarea { font: inherit; }
+.row { display: flex; gap: 8px; }
+.row > * { flex: 1; min-width: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 11px; padding: 2px 7px; cursor: default; border-radius: 999px; background: var(--bg-sunken); color: var(--muted); }
+.note { font-size: 12px; padding: 8px 10px; border-radius: 6px; background: var(--accent-quiet); }
+.note.warn { background: var(--bg-sunken); }
+.error { color: var(--danger); font-size: 13px; }
+button {
+  font: inherit; cursor: pointer; border-radius: 6px; padding: 8px 12px;
+  border: 1px solid var(--line-control); background: transparent; color: var(--ink);
+}
+button.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); font-weight: 600; }
+button:disabled { opacity: .6; cursor: default; }
+button.link { border: 0; padding: 0; background: none; color: var(--accent-strong); text-decoration: underline; font-size: 12px; }
+a { color: var(--accent-strong); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.code { font: 600 20px/1.2 ui-monospace, monospace; letter-spacing: .08em; text-align: center; padding: 8px; background: var(--bg-sunken); border-radius: 6px; }
+.foot { display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; border-top: 1px solid var(--line); }
+.about { padding: 6px 14px 8px; border-top: 1px solid var(--line); font-size: 11px; }
+.about a { color: inherit; }
+.spin { display: inline-block; width: 12px; height: 12px; border: 2px solid var(--line-control); border-top-color: transparent; border-radius: 50%; animation: s 0.8s linear infinite; vertical-align: -2px; margin-right: 6px; }
+@keyframes s { to { transform: rotate(360deg); } }
+.pick { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 280px; overflow: auto; }
+.pick li { font-size: 13px; }
+label.check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink); }
+label.check input { width: auto; margin-top: 3px; }
+/* The record, read-only. */
+.record { display: grid; gap: 4px; }
+.record .title {
+  font-size: 15px; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.record .pills { margin-top: 4px; }
+/* Where it goes, and Save, on one line. */
+.save { display: flex; gap: 8px; }
+.save .dest { flex: 1; min-width: 0; }
+.save button { flex: none; padding: 6px 16px; }
+.pick li { display: flex; gap: 6px; align-items: flex-start; }
+.pick li .glyph { margin-top: 3px; }
